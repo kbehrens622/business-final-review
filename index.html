@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business & Management Final Review</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef3f9;color:#172b4d;margin:0;padding:20px}
+main{max-width:760px;margin:auto;background:white;padding:25px;border-radius:14px;box-shadow:0 4px 20px #0001}
+h1{color:#1556a0}
+button,select{font:inherit}
+button{cursor:pointer}
+.choice{display:block;width:100%;text-align:left;padding:14px;margin:10px 0;border:1px solid #aebbd0;border-radius:9px;background:white}
+.choice:hover:not(:disabled){background:#eaf2ff}
+.choice:disabled{cursor:default}
+.correct{background:#d9f4df!important;border-color:#29804a}
+.wrong{background:#ffe0df!important;border-color:#c33}
+.action{background:#1556a0;color:white;border:0;border-radius:8px;padding:12px 18px;margin:8px 5px 0 0}
+.secondary{background:white;color:#1556a0;border:1px solid #1556a0;border-radius:8px;padding:11px 16px;margin:8px 5px 0 0}
+.feedback{background:#eaf2ff;padding:15px;border-radius:8px;margin-top:15px}
+progress{width:100%;height:16px}
+select{padding:10px;max-width:100%}
+small{color:#52637b}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Business &amp; Management Final Exam Review</h1>
+<p>160 multiple-choice questions covering Units 1 and 2.</p>
+
+<section id="home">
+<label for="section"><strong>Choose a review section:</strong></label><br><br>
+<select id="section"><option value="all">Entire Review</option></select><br><br>
+<button class="action" id="start">Start Review</button>
+</section>
+
+<section id="quiz" hidden>
+<p id="status"></p>
+<progress id="progress" value="0" max="160"></progress>
+<p><small id="chapter"></small></p>
+<h2 id="question"></h2>
+<div id="choices"></div>
+<div id="feedback"></div>
+<button class="action" id="next" hidden>Next Question</button>
+<p id="score"></p>
+<button class="secondary" id="homeButton">Change Chapter / Restart</button>
+</section>
+
+<section id="results" hidden>
+<h2>Review Complete!</h2>
+<p id="finalScore"></p>
+<div id="breakdown"></div>
+<button class="action" id="retry">Retry Missed Questions</button>
+<button class="secondary" id="restart">Start Over</button>
+</section>
+</main>
+
+<script>
+const chapters=[
+["Unit 1 - Chapter 1: Economic Decisions and Systems",`
+Need|Things required in order to live
+Want|Something that adds comfort and pleasure to life
+Good|A product that can be seen and touched
+Service|An activity consumed at the same time it is produced
+Economic resources|The means through which goods and services are produced
+Natural resources|Water, land, trees, animals and minerals used in production
+Human resources|People whose labor produces goods and services
+Capital resources|Money, buildings, tools and equipment used in production
+Entrepreneurial resources|Initiative and risk-taking involved in organizing production
+Scarcity|Not having enough resources to satisfy every need
+Economic decision-making|Choosing which wants will be satisfied
+Opportunity cost|The value of the next-best alternative not chosen
+Define the problem|First step in the six-step decision-making process
+Identify the choices|Second step in the six-step decision-making process
+Evaluate alternatives|Third step: compare advantages and disadvantages
+Choose one|Fourth step in the decision-making process
+Act on the choice|Fifth step in the decision-making process
+Review the decision|Sixth and final decision-making step
+Command economy|Resources are owned and controlled by government
+Market economy|Resources are owned and controlled by people
+Traditional economy|Goods and services are produced as they have always been
+Mixed economy|Combines elements of command and market economies
+Private property|Right to own, use or dispose of personal property
+Freedom of choice|Making independent decisions and accepting consequences
+Competition|Rivalry among businesses to sell goods and services
+Demand|Quantity consumers are willing and able to buy
+Supply|Quantity businesses are willing and able to provide
+Market price|Point where supply and demand are equal`],
+
+["Unit 1 - Chapter 2: Economic Activity",`
+Gross domestic product (GDP)|Total value of final goods and services produced in a country in one year
+GDP per capita|GDP divided by the country's population
+Consumer spending|GDP component including household purchases of food, clothing and housing
+Business investment|GDP component including business purchases of buildings and equipment
+Government spending|GDP component including government purchases of goods and services
+Net exports|Exports minus imports in the GDP equation
+Intermediate goods|Materials used to make other products that are not separately counted in GDP
+Retail sales|Indicator of general consumer spending patterns
+Labor force|People working or actively seeking work
+Unemployment rate|Portion of the labor force not working
+Productivity|Production output relative to a unit of input
+Worker training|A way to increase productivity by improving employee skills
+Inflation|Increase in the general price level
+Deflation|Decrease in the general price level
+Consumer Price Index (CPI)|Measure used to track changes in consumer prices
+Price index|Number comparing prices with an earlier base year
+Business cycle|Movement of an economy through changing conditions
+Prosperity|Phase with low unemployment and strong production
+Recession|Phase when demand, production and GDP growth decrease
+Depression|Long period of high unemployment, weak sales and failures
+Recovery|Phase when unemployment falls and GDP begins rising
+Interest rate|Cost of borrowing money
+Prime rate|Rate banks charge their best customers
+Discount rate|Rate charged for borrowing from the Federal Reserve
+Capital project|Business spending on long-lasting land, buildings or equipment
+Stock|Ownership in a corporation
+Bond|Debt investment in which an organization borrows money
+Budget surplus|Government spends less than it receives
+Budget deficit|Government spends more than it receives
+National debt|Total amount owed by the federal government`],
+
+["Unit 1 - Chapter 3: Global Economy",`
+Import|A good or service purchased from another country
+Export|A good or service sold to another country
+Balance of trade|Difference between a country's exports and imports
+Balance of payments|Record of money flowing into and out of a country
+Exchange rate|Value of one country's currency compared with another
+Absolute advantage|Ability to produce more with the same resources
+Comparative advantage|Ability to produce at a lower opportunity cost
+Trade surplus|Exports exceed imports
+Trade deficit|Imports exceed exports
+Foreign exchange market|Market where currencies are exchanged
+Infrastructure|Transportation, communication and utility systems supporting economic activity
+Trade barrier|Restriction on international trade
+Quota|Limit on the quantity of a product imported
+Tariff|Tax placed on imported products
+Embargo|Government prohibition on trade with another country
+Cultural environment|Business conditions shaped by customs, language and religion
+Political environment|Government policies and stability affecting business
+Economic environment|Income, development and market conditions affecting business
+Multinational company|Company doing business in more than one country
+Home country|Country where a multinational company is based
+Host country|Foreign country where a multinational company operates
+Joint venture|Business arrangement in which firms share a project or ownership
+Licensing|Permission to use a company's brand or intellectual property
+Franchising|Permission to operate using a company's established business system
+World Trade Organization (WTO)|International organization dealing with trade rules and disputes
+International Monetary Fund (IMF)|Organization supporting international monetary cooperation and financial stability
+World Bank|Organization providing development financing and assistance`],
+
+["Unit 1 - Chapter 4: Ethics and Government",`
+Business ethics|Standards of right and wrong in business decisions
+Code of ethics|Written guidelines for proper business behavior
+Social responsibility|Business concern for effects on society
+Renewable resource|Natural resource replenished through natural processes
+Nonrenewable resource|Resource not replaced quickly once used
+Americans with Disabilities Act (ADA)|Law requiring reasonable accommodations for qualified workers with disabilities
+Contract|Legally enforceable agreement
+Oral contract|Agreement spoken rather than written that can still be legally binding
+Copyright|Protection for original creative works such as musical compositions
+Patent|Protection for a qualifying invention
+Trademark|Protection for a distinctive brand name or symbol
+Sales tax|Tax commonly collected on retail purchases for state and local revenue
+Antitrust law|Law intended to maintain market competition
+Monopoly|Market dominated by one seller
+Local government|Level commonly responsible for fire and police protection
+Federal government|Level primarily responsible for national international trade policy`],
+
+["Unit 2 - Chapter 6: Entrepreneurship and Small Business",`
+Entrepreneur|Someone who takes a risk starting a business to earn profit
+Entrepreneurship|Starting, organizing, managing and taking responsibility for a business
+Venture capital|Investor money financing promising new products and businesses
+Innovation|An invention or creation that is brand new
+Improvement|A designed change that increases usefulness
+Persistence|Continuing to pursue an idea despite setbacks
+Inquisitiveness|Curiosity and willingness to ask questions
+Tolerance for ambiguity|Ability to handle unclear or uncertain situations
+Integrity|Adherence to moral and ethical principles
+Personal initiative|Taking action without waiting to be told
+Small business|Independent business with fewer than 500 employees
+Small Business Administration (SBA)|Government agency supporting small business planning and financing
+Specialized customer service|Small-business advantage involving personalized attention
+Inadequate records|Small-business failure risk from poor financial recordkeeping
+Insufficient start-up capital|Small-business failure risk from not having enough opening money
+Poor location|Small-business failure risk from operating where customers cannot be reached effectively
+Business plan|Written description of the idea and how major business activities will be carried out
+Business description|Plan section covering products, ownership, strengths and goals
+Customer analysis|Plan section describing buyers, location and sales forecasts
+Operations plan|Plan section describing organization, resources and staffing
+Marketing plan|Plan section scheduling promotional and marketing activities
+Financial plan|Plan section covering start-up costs, financing and budgets
+Gather and review information|First step in developing a business plan
+Start-up financing|Money needed to open a business
+Short-term financing|Money for current operating activities
+Long-term financing|Money for resources such as land and equipment lasting years`],
+
+["Unit 2 - Chapter 7: Management and Leadership",`
+Management|Coordinating people and resources to meet organizational goals
+Leadership|Influencing and motivating people toward shared goals
+Planning|Management function of setting goals and choosing actions
+Organizing|Management function of arranging resources and responsibilities
+Staffing|Management activity of recruiting and developing workers
+Implementing|Putting plans into action
+Controlling|Checking results against goals and correcting problems
+Top management|Executives responsible for overall strategy
+Middle management|Managers who connect executive plans to departments
+First-line management|Supervisors who direct daily employee work
+Mission statement|Statement describing an organization's purpose
+Ethical behavior|Acting according to principles of right and wrong
+Core values|Principles guiding company decisions and actions
+Delegation|Assigning responsibility and authority to others
+Decision-making|Selecting a course of action from alternatives
+Service business|Business primarily providing activities rather than physical goods`],
+
+["Unit 2 - Chapter 8: Human Resources and Diversity",`
+Workforce|People age 16 or older employed or looking for work
+Downsizing|Planned reduction in workforce
+Outsourcing|Sending work to another company at lower cost
+White-collar job|Occupation involving mainly mental, professional or managerial work
+Blue-collar job|Occupation involving mainly physical work such as construction
+Planning and staffing|HR activity covering job analysis, recruitment and placement
+Performance management|HR activity covering employee assessment and improvement
+Compensation and benefits|HR activity covering wages, salaries and noncash rewards
+Organizational development|HR activity improving the organization's work environment
+Job analysis|Specific study of job duties and skill requirements
+Compensation|Money paid to employees for work performed
+Benefits|Compensation other than direct payment
+Incentive system|Compensation linked to employee performance
+Commission|Compensation based on a percentage of sales
+Piece rate|Compensation paid per unit produced
+Base-plus-incentive|Salary plus an additional performance-based payment
+Promotion|Advancement to a position with greater responsibility
+Transfer|Move to another job with similar responsibility
+Termination|End of an employment relationship
+Organizational culture|Workplace atmosphere, behaviors, beliefs and relationships
+Work environment|Physical conditions and psychological atmosphere of work
+Labor union|Worker organization that may bargain collectively
+Diversity|Having many different forms, types or ideas
+Glass ceiling|Artificial barrier limiting advancement into authority
+Civil Rights Act of 1964|Law prohibiting employment discrimination on protected grounds
+Age Discrimination in Employment Act|Law protecting workers age 40 and older`],
+
+["Unit 2 - Chapter 10: Marketing",`
+Marketing|Creating, communicating, delivering and exchanging offerings for customers
+Marketing strategy|Plan for using marketing to achieve company goals
+Target marketing|Focusing decisions on a specific group of potential customers
+Customer profile|Information describing a targeted customer
+Marketing mix|Product, place, price and promotion
+Product or service management|Marketing function of developing and improving offerings
+Distribution|Marketing function of moving products to customers
+Selling|Marketing function of helping customers make purchases
+Marketing information management|Gathering and using information for marketing decisions
+Pricing|Marketing function of determining what customers pay
+Promotion|Communication used to inform, persuade or remind
+Financial analysis|Marketing function of examining financial information
+Final consumer|Customer buying for personal use
+Business consumer|Customer buying for operations, production or resale
+Rational buying motive|Purchase reason based on facts or logic
+Emotional buying motive|Purchase reason based on feelings
+Marketing research|Carefully designed consumer studies to solve problems
+Survey|Research method asking people questions
+Focus group|Research method using guided discussion with a small group
+Observation|Research method watching behavior
+Experiment|Research method testing changes and measuring effects
+Idea screening|Product-planning step evaluating potential ideas
+Intangible service|Service having no physical form
+Inseparable service|Service produced and consumed together
+Perishable service|Service capacity that cannot be stored for later
+Selling price|Product costs plus operating expenses and profit
+Gross margin|Selling price minus cost of goods sold
+Markup|Amount added to product cost to establish selling price
+Markdown|Reduction from original selling price
+Direct channel|Distribution straight from producer to customer
+Indirect channel|Distribution using one or more intermediaries
+Wholesaler|Intermediary between manufacturers and retailers
+Retailer|Business selling consumer products to final customers
+Personal selling|Direct individualized communication with prospective customers
+Mass promotion|Promotion directed to many people simultaneously
+Advertising|Paid communication through mass media
+Publicity|Unpaid media attention or coverage
+Public relations|Activities managing relationships and public image
+Sales promotion|Short-term incentive encouraging purchases
+Merchandising|Promotional activities and displays designed to generate sales`],
+
+["Unit 2 - Chapter 12: Accounting and Finance",`
+Accounting|Recording, organizing and reporting financial information
+Asset|Resource owned or controlled by a business
+Liability|Amount a business owes
+Owner's equity|Owner's claim on business assets after liabilities
+Accounting equation|Assets equal liabilities plus owner's equity
+Revenue|Income earned from business operations
+Expense|Cost incurred to operate a business
+Profit|Revenue remaining after expenses
+Loss|Result when expenses exceed revenues
+Basic financial equation|Revenue minus expenses equals profit or loss
+Budget|Plan estimating income and spending
+Budget variance|Difference between planned and actual amounts
+Balance sheet|Statement reporting assets, liabilities and equity at a point in time
+Income statement|Statement reporting revenues, expenses and profit over a period
+Cash flow|Movement of money into and out of a business
+Break-even point|Sales level where total revenue equals total costs
+Fixed cost|Cost that does not change with output over a relevant range
+Variable cost|Cost that changes with production or sales volume
+Accounts receivable|Money owed to a business by customers
+Accounts payable|Money a business owes suppliers`]
+];
+
+const questions=[];
+chapters.forEach(([chapter,text],gi)=>{
+ const terms=text.trim().split("\n").map(line=>line.split("|"));
+ terms.forEach(([term,definition],j)=>{
+  const pool=terms.map(x=>x[0]).filter(x=>x!==term);
+  const opts=[term];
+  for(let k=0;k<3;k++){
+   let pos=(j*7+k*11+gi*3)%pool.length;
+   while(opts.includes(pool[pos]))pos=(pos+1)%pool.length;
+   opts.push(pool[pos]);
+  }
+  const rotation=(j+gi)%4;
+  const ordered=opts.slice(rotation).concat(opts.slice(0,rotation));
+  questions.push({
+   chapter,
+   question:"Which term best matches this definition or example? "+definition,
+   answer:term,
+   options:ordered,
+   explanation:term+" means: "+definition+"."
+  });
+ });
+});
+
+const $=id=>document.getElementById(id);
+const sections=[...new Set(questions.map(q=>q.chapter))];
+sections.forEach(s=>{
+ const o=document.createElement("option");
+ o.value=s;
+ o.textContent=s+" ("+questions.filter(q=>q.chapter===s).length+")";
+ $("section").appendChild(o);
+});
+$("section").options[0].textContent="Entire Review ("+questions.length+" questions)";
+
+let selected=[],index=0,correct=0,missed=[],results={};
+
+function start(list){
+ selected=list;index=0;correct=0;missed=[];results={};
+ $("home").hidden=true;
+ $("results").hidden=true;
+ $("quiz").hidden=false;
+ render();
+}
+
+function render(){
+ if(index>=selected.length){finish();return;}
+ const q=selected[index];
+ $("status").textContent="Question "+(index+1)+" of "+selected.length;
+ $("progress").max=selected.length;
+ $("progress").value=index;
+ $("chapter").textContent=q.chapter;
+ $("question").textContent=q.question;
+ $("choices").replaceChildren();
+ $("feedback").replaceChildren();
+ $("next").hidden=true;
+ $("score").textContent="Correct: "+correct+" / "+index;
+
+ q.options.forEach((opt,n)=>{
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="choice";
+  b.textContent=String.fromCharCode(65+n)+". "+opt;
+  b.addEventListener("click",()=>answer(opt,b));
+  $("choices").appendChild(b);
+ });
+}
+
+function answer(choice,button){
+ const q=selected[index];
+ const ok=choice===q.answer;
+ if(ok)correct++;
+ else missed.push(q);
+
+ if(!results[q.chapter])results[q.chapter]=[0,0];
+ results[q.chapter][1]++;
+ if(ok)results[q.chapter][0]++;
+
+ document.querySelectorAll(".choice").forEach(b=>{
+  b.disabled=true;
+  if(b===button&&!ok)b.classList.add("wrong");
+  if(b.textContent.slice(3)===q.answer)b.classList.add("correct");
+ });
+
+ const box=document.createElement("div");
+ box.className="feedback";
+ box.textContent=(ok?"Correct! ":"Not quite. ")+q.explanation;
+ $("feedback").appendChild(box);
+
+ $("next").hidden=false;
+ $("next").textContent=index===selected.length-1?"See Results":"Next Question";
+ $("score").textContent="Correct: "+correct+" / "+(index+1);
+}
+
+function finish(){
+ $("quiz").hidden=true;
+ $("results").hidden=false;
+ $("finalScore").textContent=
+  "Score: "+correct+" / "+selected.length+
+  " ("+Math.round(100*correct/selected.length)+"%). Questions to retry: "+missed.length;
+
+ $("breakdown").replaceChildren();
+ Object.entries(results).forEach(([name,v])=>{
+  const p=document.createElement("p");
+  p.textContent=name+": "+v[0]+" / "+v[1];
+  $("breakdown").appendChild(p);
+ });
+ $("retry").disabled=missed.length===0;
+}
+
+function home(){
+ $("quiz").hidden=true;
+ $("results").hidden=true;
+ $("home").hidden=false;
+}
+
+$("start").addEventListener("click",()=>{
+ const s=$("section").value;
+ start(s==="all"?questions.slice():questions.filter(q=>q.chapter===s));
+});
+$("next").addEventListener("click",()=>{index++;render();});
+$("homeButton").addEventListener("click",home);
+$("restart").addEventListener("click",home);
+$("retry").addEventListener("click",()=>{if(missed.length)start(missed.slice());});
+</script>
+</body>
+</html>
